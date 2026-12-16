@@ -1,0 +1,6 @@
+{
+  "name": "Aether AI",
+  "description": "Beginner-friendly Arabic AI learning course, research radar, and live Gemini tutor",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
