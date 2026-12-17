@@ -231,7 +231,7 @@ fun LessonDetailScreen(
                                     )
                                     Text(
                                         text = point,
-                                        style = MaterialTheme.typography.bodyMedium,
+                                        style = MaterialTheme.typography.bodyLarge,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
                                 }
@@ -294,17 +294,13 @@ fun LessonDetailScreen(
                                         when (lessonAiState) {
                                             LessonAiUiState.Idle -> Unit
                                             LessonAiUiState.Loading -> {
-                                                Row(
-                                                    verticalAlignment = Alignment.CenterVertically,
-                                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                                Box(
+                                                    modifier = Modifier.fillMaxWidth(),
+                                                    contentAlignment = Alignment.CenterStart
                                                 ) {
                                                     CircularProgressIndicator(
-                                                        modifier = Modifier.size(20.dp),
-                                                        strokeWidth = 2.dp
-                                                    )
-                                                    Text(
-                                                        text = "المعلم يجهز شرحاً أبسط لك...",
-                                                        style = MaterialTheme.typography.bodyMedium
+                                                        modifier = Modifier.size(22.dp),
+                                                        strokeWidth = 2.5.dp
                                                     )
                                                 }
                                             }
@@ -457,7 +453,7 @@ private fun QuizQuestionBlock(
             ) {
                 Text(
                     text = option,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)
                 )
@@ -472,7 +468,7 @@ private fun QuizQuestionBlock(
                 } else {
                     "ليست الأدق. ${question.explanation}"
                 },
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium,
                 color = if (isUserRight) {
                     MaterialTheme.colorScheme.secondary
                 } else {

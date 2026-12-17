@@ -28,6 +28,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.outlined.AddPhotoAlternate
@@ -65,6 +67,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.ChatMessage
@@ -105,10 +108,10 @@ fun TutorScreen(
     }
 
     val starterPrompts = listOf(
-        "كيف أستفيد من الذكاء الاصطناعي في عملي اليومي كمبتدئ؟",
-        "لخص لي أهم تطورات وأبحاث الذكاء الاصطناعي في 2025 و 2026 ببساطة",
-        "ما الفرق بين ChatGPT و Gemini و Claude بأسلوب مبسط؟",
-        "اعطني خطة تعلم بسيطة للذكاء الاصطناعي في 15 دقيقة يومياً"
+        "ما سرّ الصياغة المتقنة التي تُخرج من الآلة أصفى ما عندها؟",
+        "كيف أسخّر الذكاء الاصطناعي في عملي كصاحب صنعة لا كمقلّد؟",
+        "اشرح لي الوكلاء الأذكياء وتقنية RAG بصورةٍ حيّةٍ متكاملة",
+        "كيف أختار مشروع موقعٍ أو تطبيقٍ يخدم الناس ويدرّ دخلاً؟"
     )
 
     Column(
@@ -204,12 +207,12 @@ fun TutorScreen(
                             verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             Text(
-                                text = "أهلاً بك! أنا معلم أثير الذكي",
+                                text = "مجلس الفهم والبيان",
                                 style = MaterialTheme.typography.titleLarge,
                                 color = MaterialTheme.colorScheme.primary
                             )
                             Text(
-                                text = "اسألني أي سؤال عن الذكاء الاصطناعي أو الأبحاث الحديثة بلغة بسيطة، أو أرفق صورة لمقال أو رسم بياني لأشرحه لك خطوة بخطوة.",
+                                text = "اطرح أي فكرةٍ استوقفتك، أو شاركني صورةً لمقالٍ أو مخططٍ أو صفحة كتاب، وستجد قراءةً هادئةً رصينةً تنفذ إلى المعنى بوضوحٍ وبلا تكلّف.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -217,7 +220,7 @@ fun TutorScreen(
                                 color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)
                             )
                             Text(
-                                text = "جرّب أحد هذه الأسئلة:",
+                                text = "بداياتٌ مقترحة للحوار:",
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -323,6 +326,14 @@ fun TutorScreen(
                         onValueChange = onDraftChange,
                         placeholder = { Text(stringResource(R.string.tutor_input_hint)) },
                         maxLines = 4,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                        keyboardActions = KeyboardActions(
+                            onSend = {
+                                if (!isGenerating && (draftText.isNotBlank() || pendingBitmap != null)) {
+                                    onSendClick()
+                                }
+                            }
+                        ),
                         shape = RoundedCornerShape(24.dp),
                         modifier = Modifier
                             .weight(1f)
@@ -404,18 +415,14 @@ private fun ChatMessageBubble(
                 }
 
                 if (message.isStreaming && message.text.isBlank()) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    Box(
+                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+                        contentAlignment = Alignment.Center
                     ) {
                         CircularProgressIndicator(
-                            modifier = Modifier.size(16.dp),
-                            strokeWidth = 2.dp
-                        )
-                        Text(
-                            text = "المعلم يفكر ويكتب...",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            modifier = Modifier.size(20.dp),
+                            strokeWidth = 2.5.dp,
+                            color = MaterialTheme.colorScheme.primary
                         )
                     }
                 } else {

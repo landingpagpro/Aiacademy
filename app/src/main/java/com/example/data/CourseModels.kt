@@ -79,3 +79,37 @@ data class ChatMessage(
     val isStreaming: Boolean = false,
     val isError: Boolean = false
 )
+
+enum class VideoCategory(val label: String) {
+    ALL("الكل"),
+    BUILD_AND_EARN("المواقع والتطبيقات والربح"),
+    ARABIC("شروحات عربية"),
+    VISUAL("شروحات بصرية"),
+    DEEP("دراسات معمّقة")
+}
+
+enum class VisualStageType {
+    NEURAL_NODES,
+    TOKEN_FLOW,
+    PROMPT_TO_ANSWER,
+    AGENT_PIPELINE
+}
+
+data class VideoScene(
+    val sceneTitle: String,
+    val narrationArabic: String,
+    val visualCaption: String,
+    val stageType: VisualStageType = VisualStageType.NEURAL_NODES,
+    val spokenArabic: String = narrationArabic
+)
+
+data class AiVideoLesson(
+    val id: String,
+    val title: String,
+    val creator: String,
+    val durationLabel: String,
+    val languageBadge: String,
+    val category: VideoCategory,
+    val summary: String,
+    val scenes: List<VideoScene>
+)

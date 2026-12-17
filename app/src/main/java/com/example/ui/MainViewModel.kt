@@ -10,6 +10,8 @@ import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.ai.AiService
+import com.example.ai.OratorVoice
+import com.example.data.AiVideoLesson
 import com.example.data.ChatMessage
 import com.example.data.Lesson
 import com.example.data.ProgressPreferences
@@ -53,6 +55,13 @@ sealed interface LessonAiUiState {
     data class Error(val message: String) : LessonAiUiState
 }
 
+sealed interface CustomVideoUiState {
+    data object Idle : CustomVideoUiState
+    data object Loading : CustomVideoUiState
+    data class Ready(val lesson: AiVideoLesson) : CustomVideoUiState
+    data class Error(val message: String) : CustomVideoUiState
+}
+
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val preferences = ProgressPreferences(application.applicationContext)
@@ -87,9 +96,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _lessonAiState = MutableStateFlow<LessonAiUiState>(LessonAiUiState.Idle)
     val lessonAiState: StateFlow<LessonAiUiState> = _lessonAiState.asStateFlow()
 
+    private val _customVideoState = MutableStateFlow<CustomVideoUiState>(CustomVideoUiState.Idle)
+    val customVideoState: StateFlow<CustomVideoUiState> = _customVideoState.asStateFlow()
+
+    private val _selectedOratorVoice = MutableStateFlow(OratorVoice.CHARON)
+    val selectedOratorVoice: StateFlow<OratorVoice> = _selectedOratorVoice.asStateFlow()
+
     private var tutorJob: Job? = null
     private var lessonAiJob: Job? = null
     private var deepDiveJob: Job? = null
+    private var customVideoJob: Job? = null
+    private var speechPrefetchJob: Job? = null
 
     fun setLessonCompleted(lessonId: String, completed: Boolean) {
         viewModelScope.launch {
@@ -250,11 +267,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         lessonAiJob = viewModelScope.launch {
             _lessonAiState.value = LessonAiUiState.Loading
             val prompt = """
-                اشرح درس "${lesson.title}" بأسلوب أبسط بعد أكثر من الشرح العادي، كأنك تحدث صديقاً لا يعرف أي شيء عن البرمجة.
-                أعطني:
-                1. الفكرة في سطرين.
-                2. مثالاً واقعياً من الحياة اليومية أو العمل.
-                3. نصيحة واحدة عملية أبدأ بها اليوم.
+                أعد صياغة فكرة درس "${lesson.title}" في مقالةٍ قصيرةٍ دافئةٍ بأسلوب كبار الكتّاب، كأنك تتحاور مع قارئٍ ذكيٍّ لم يسبق له الاطلاع على التقنية.
+                ابدأ بصورةٍ حيّةٍ من الحياة اليومية تفتح باب الفكرة، ثم انسج الفكرة الجوهرية بسلاسةٍ وإيجاز، واختم بوصيةٍ عمليةٍ واحدةٍ تترسّخ في الذهن وتدفع للتجربة اليوم، دون أرقامٍ متسلسلةٍ ولا قوالب جامدة.
             """.trimIndent()
             try {
                 val full = aiService.streamSimpleExplanation(prompt) { partial ->
@@ -344,5 +358,51 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun closeDeepDive() {
         deepDiveJob?.cancel()
         _deepDiveState.value = DeepDiveUiState.Idle
+    }
+
+    fun generateCustomVideo(topic: String) {
+        val trimmed = topic.trim()
+        if (trimmed.isEmpty()) return
+        customVideoJob?.cancel()
+        customVideoJob = viewModelScope.launch {
+            _customVideoState.value = CustomVideoUiState.Loading
+            try {
+                val lesson = aiService.generateVideoLesson(trimmed)
+                _customVideoState.value = CustomVideoUiState.Ready(lesson)
+            } catch (e: TimeoutCancellationException) {
+                Log.e(TAG, "Custom video generation timed out", e)
+                _customVideoState.value = CustomVideoUiState.Error(
+                    "انتهت مهلة إنشاء الفيديو التعليمي. حاول مرة أخرى."
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Custom video generation failed", e)
+                _customVideoState.value = CustomVideoUiState.Error(
+                    e.localizedMessage ?: "تعذر إنشاء الشرح المرئي."
+                )
+            }
+        }
+    }
+
+    fun clearCustomVideo() {
+        customVideoJob?.cancel()
+        _customVideoState.value = CustomVideoUiState.Idle
+    }
+
+    fun selectOratorVoice(voice: OratorVoice) {
+        _selectedOratorVoice.value = voice
+    }
+
+    suspend fun synthesizeOratorSpeech(text: String, voice: OratorVoice): ByteArray? =
+        withContext(Dispatchers.IO) {
+            aiService.synthesizeOratorSpeech(text, voice)
+        }
+
+    fun prefetchOratorSpeech(text: String, voice: OratorVoice) {
+        speechPrefetchJob?.cancel()
+        speechPrefetchJob = viewModelScope.launch(Dispatchers.IO) {
+            aiService.prefetchOratorSpeech(text, voice)
+        }
     }
 }

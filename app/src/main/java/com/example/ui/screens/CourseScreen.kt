@@ -27,7 +27,9 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.outlined.AccessTime
 import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.RadioButtonUnchecked
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -35,10 +37,15 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -69,6 +76,7 @@ fun CourseScreen(
     val completedCount = allLessons.count { it.id in completedLessonIds }
     val progressFraction = if (totalCount > 0) completedCount.toFloat() / totalCount else 0f
     val nextLesson = allLessons.firstOrNull { it.id !in completedLessonIds } ?: allLessons.first()
+    var showPolicyDialog by rememberSaveable { mutableStateOf(false) }
 
     LazyColumn(
         modifier = modifier
@@ -78,6 +86,38 @@ fun CourseScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        item {
+            Row(
+                modifier = Modifier
+                    .widthIn(max = 720.dp)
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(R.string.app_name),
+                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+                OutlinedButton(
+                    onClick = { showPolicyDialog = true },
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                    modifier = Modifier.testTag("about_privacy_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Info,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "الخصوصية والتنبيه",
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                }
+            }
+        }
+
         item {
             CourseHeroCard(
                 completedCount = completedCount,
@@ -102,6 +142,39 @@ fun CourseScreen(
         item {
             Spacer(modifier = Modifier.height(16.dp))
         }
+    }
+
+    if (showPolicyDialog) {
+        AlertDialog(
+            onDismissRequest = { showPolicyDialog = false },
+            title = {
+                Text(
+                    text = "حول التطبيق والخصوصية",
+                    style = MaterialTheme.typography.titleLarge
+                )
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        text = "• منصةٌ تعليميةٌ عربيةٌ مستقلّة: جميع الدروس والمشاهد والرسومات والأصوات معدّةٌ خصيصاً للتطبيق. وأيُّ إشارةٍ لأسماء أدواتٍ أو منصاتٍ شائعةٍ تردُ على سبيل المثال التعليمي فقط دون أيّ تبعيةٍ أو شراكةٍ رسمية.",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Text(
+                        text = "• تنبيه المحتوى المولّد بالذكاء الاصطناعي: إجابات المعلم التفاعلي، وتلخيصات الأبحاث، والأفلام المنشأة حسب الطلب تُولَّد بالذكاء الاصطناعي؛ لذا يُرجى التحقّق من المعلومات عند اتخاذ القرارات العملية أو المالية أو المهنية.",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Text(
+                        text = "• الخصوصية وحماية البيانات: يُحفَظ تقدّمك في الدروس محلياً على جهازك. وتُرسل الأسئلة أو الصور التي تختارها عبر اتصالٍ مشفّرٍ لمعالجة طلبك وتوليد الصوت دون بيع بياناتك لأيّ طرفٍ ثالث.",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showPolicyDialog = false }) {
+                    Text("حسناً")
+                }
+            }
+        )
     }
 }
 
@@ -181,8 +254,8 @@ private fun CourseHeroCard(
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = stringResource(R.string.course_hero_subtitle),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color.White.copy(alpha = 0.85f),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Color.White.copy(alpha = 0.94f),
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -316,7 +389,7 @@ private fun ModuleSection(
                 )
                 Text(
                     text = module.description,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -389,12 +462,12 @@ private fun LessonItemCard(
             ) {
                 Text(
                     text = lesson.title,
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = lesson.subtitle,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis

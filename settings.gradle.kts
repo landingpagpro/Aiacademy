@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Aether AI"
+rootProject.name = "بصيرة الذكاء"
 
 include(":app")

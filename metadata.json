@@ -1,6 +1,6 @@
 {
-  "name": "Aether AI",
-  "description": "Beginner-friendly Arabic AI learning course, research radar, and live Gemini tutor",
+  "name": "بصيرة الذكاء",
+  "description": "منصة تعليمية عربية مستقلة لتعلّم الذكاء الاصطناعي وبناء المشاريع والمنتجات الرقمية",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -13,10 +13,12 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.OndemandVideo
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.OndemandVideo
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material3.Icon
@@ -35,6 +37,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -55,9 +59,11 @@ import com.example.ui.screens.GlossaryScreen
 import com.example.ui.screens.LessonDetailScreen
 import com.example.ui.screens.ResearchScreen
 import com.example.ui.screens.TutorScreen
+import com.example.ui.screens.VideosScreen
 import com.example.ui.theme.AetherAiTheme
 
 const val ROUTE_COURSE = "course"
+const val ROUTE_VIDEOS = "videos"
 const val ROUTE_RESEARCH = "research"
 const val ROUTE_GLOSSARY = "glossary"
 const val ROUTE_TUTOR = "tutor"
@@ -77,6 +83,12 @@ private val topLevelDestinations = listOf(
         labelRes = R.string.nav_course,
         selectedIcon = Icons.Filled.School,
         unselectedIcon = Icons.Outlined.School
+    ),
+    TopLevelDestination(
+        route = ROUTE_VIDEOS,
+        labelRes = R.string.nav_videos,
+        selectedIcon = Icons.Filled.OndemandVideo,
+        unselectedIcon = Icons.Outlined.OndemandVideo
     ),
     TopLevelDestination(
         route = ROUTE_RESEARCH,
@@ -134,6 +146,8 @@ fun AetherAiApp(viewModel: MainViewModel = viewModel()) {
     val researchAnalysisState by viewModel.researchAnalysisState.collectAsStateWithLifecycle()
     val deepDiveState by viewModel.deepDiveState.collectAsStateWithLifecycle()
     val lessonAiState by viewModel.lessonAiState.collectAsStateWithLifecycle()
+    val customVideoState by viewModel.customVideoState.collectAsStateWithLifecycle()
+    val selectedOratorVoice by viewModel.selectedOratorVoice.collectAsStateWithLifecycle()
 
     fun navigateToTopLevel(route: String) {
         navController.navigate(route) {
@@ -175,7 +189,14 @@ fun AetherAiApp(viewModel: MainViewModel = viewModel()) {
                                         contentDescription = label
                                     )
                                 },
-                                label = { Text(label) },
+                                label = {
+                                    Text(
+                                        text = label,
+                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                },
                                 modifier = Modifier.testTag("nav_${dest.route}")
                             )
                         }
@@ -206,7 +227,14 @@ fun AetherAiApp(viewModel: MainViewModel = viewModel()) {
                                         contentDescription = label
                                     )
                                 },
-                                label = { Text(label) },
+                                label = {
+                                    Text(
+                                        text = label,
+                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                },
                                 modifier = Modifier.testTag("rail_${dest.route}")
                             )
                         }
@@ -226,6 +254,24 @@ fun AetherAiApp(viewModel: MainViewModel = viewModel()) {
                                 navController.navigate("$ROUTE_LESSON_BASE/$lessonId")
                             },
                             onAskTutorClick = { navigateToTopLevel(ROUTE_TUTOR) }
+                        )
+                    }
+
+                    composable(ROUTE_VIDEOS) {
+                        VideosScreen(
+                            customVideoState = customVideoState,
+                            selectedOratorVoice = selectedOratorVoice,
+                            onSelectOratorVoice = viewModel::selectOratorVoice,
+                            onSynthesizeOratorAudio = viewModel::synthesizeOratorSpeech,
+                            onPrefetchOratorAudio = viewModel::prefetchOratorSpeech,
+                            onGenerateCustomVideo = { topic ->
+                                viewModel.generateCustomVideo(topic)
+                            },
+                            onClearCustomVideo = { viewModel.clearCustomVideo() },
+                            onAskTutorAboutVideo = { video ->
+                                val prompt = "شاهدت للتو درس '${video.title}'. اشرح لي أهم 3 نقاط فيه بمثال عملي بسيط."
+                                sendToTutorAndNavigate(prompt)
+                            }
                         )
                     }
 

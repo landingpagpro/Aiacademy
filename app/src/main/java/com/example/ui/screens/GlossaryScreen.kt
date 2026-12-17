@@ -270,7 +270,7 @@ private fun GlossaryTermCard(
                     )
                     Text(
                         text = term.everydayAnalogy,
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onTertiaryContainer
                     )
                 }

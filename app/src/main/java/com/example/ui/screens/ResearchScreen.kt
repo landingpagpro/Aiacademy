@@ -96,10 +96,10 @@ fun ResearchScreen(
     }
 
     val presetTopics = listOf(
-        "نماذج التفكير DeepSeek R1 و Test-Time Compute",
-        "بروتوكول MCP لربط الوكلاء بالأدوات",
-        "توليد الفيديو الواقعي Sora و Veo",
-        "الذكاء الاصطناعي في اكتشاف الأدوية AlphaFold"
+        "التفكير وقت الإجابة والاستدلال العميق",
+        "بروتوكول ربط الوكلاء بالأدوات",
+        "توليد المشاهد والوسائط بالذكاء الاصطناعي",
+        "الذكاء الاصطناعي في اكتشاف الأدوية وطيّ البروتينات"
     )
 
     LazyColumn(
@@ -247,8 +247,8 @@ private fun ResearchHeroCard(modifier: Modifier = Modifier) {
                 )
                 Text(
                     text = stringResource(R.string.research_hero_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Color.White.copy(alpha = 0.85f)
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.White.copy(alpha = 0.94f)
                 )
             }
         }
@@ -294,7 +294,7 @@ private fun CustomResearchSimplifierCard(
 
             Text(
                 text = "هل سمعت عن دراسة جديدة أو مصطلح تقني في الأخبار؟ اكتبه هنا وسنحوّله إلى ملخص عربي بسيط.",
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
@@ -581,8 +581,8 @@ private fun ResearchMilestoneCard(
             ) {
                 Text(
                     text = "لماذا يهمك؟ ${milestone.whyItMatters}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.padding(12.dp)
                 )
             }
@@ -650,16 +650,13 @@ private fun ResearchDeepDiveSheetContent(
         when (state) {
             DeepDiveUiState.Idle -> Unit
             is DeepDiveUiState.Loading -> {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    modifier = Modifier.padding(vertical = 16.dp)
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 16.dp),
+                    contentAlignment = Alignment.CenterStart
                 ) {
-                    CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.dp)
-                    Text(
-                        text = "المعلم يحضّر شرحاً مبسطاً للبحث...",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
+                    CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.5.dp)
                 }
             }
             is DeepDiveUiState.Streaming -> {
