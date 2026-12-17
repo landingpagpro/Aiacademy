@@ -1,0 +1,22 @@
+name: Make Key
+on: [workflow_dispatch]
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Create keystore
+        env:
+          PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          keytool -genkeypair -v -keystore my-upload-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload -storepass "$PASS" -keypass "$PASS" -dname "CN=Aether AI, O=Developer, C=MA"
+          base64 -w 0 my-upload-key.jks > keystore-base64.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: my-key
+          path: |
+            my-upload-key.jks
+            keystore-base64.txt
