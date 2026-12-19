@@ -1,5 +1,5 @@
 {
-  "name": "بصيرة الذكاء",
+  "name": "دورة احتراف الذكاء الاصطناعي",
   "description": "منصة تعليمية عربية مستقلة لتعلّم الذكاء الاصطناعي وبناء المشاريع والمنتجات الرقمية",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

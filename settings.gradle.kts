@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "بصيرة الذكاء"
+rootProject.name = "دورة احتراف الذكاء الاصطناعي"
 
 include(":app")

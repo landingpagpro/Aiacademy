@@ -419,7 +419,7 @@ class AiService {
         return AiVideoLesson(
             id = "custom_vid_${System.currentTimeMillis()}",
             title = json.getString("title"),
-            creator = "سرد بصيرة التحريري",
+            creator = "سرد احتراف الذكاء الاصطناعي",
             durationLabel = "${scenes.size} مشاهد · سرد بصري وصوتي",
             languageBadge = "معدّ لك",
             category = VideoCategory.ARABIC,

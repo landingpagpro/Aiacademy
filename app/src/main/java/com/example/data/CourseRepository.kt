@@ -1035,7 +1035,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_ai_intro",
             title = "مدخل مبسّط إلى الذكاء الاصطناعي للمبتدئين",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 3 مشاهد",
             languageBadge = "فصحى ميسّرة",
             category = VideoCategory.ARABIC,
@@ -1067,7 +1067,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_arabic_basics",
             title = "الأساسيات العملية لفهم النماذج اللغوية",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 3 مشاهد",
             languageBadge = "فصحى ميسّرة",
             category = VideoCategory.ARABIC,
@@ -1099,7 +1099,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_3b1b_llm_brief",
             title = "كيف تعمل النماذج اللغوية الكبيرة باختصار",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 3 مشاهد",
             languageBadge = "شرح بصري",
             category = VideoCategory.VISUAL,
@@ -1131,7 +1131,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_3b1b_neural",
             title = "ما هي الشبكات العصبية؟ رحلة بصرية من الصفر",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · مشهدان",
             languageBadge = "شرح بصري",
             category = VideoCategory.VISUAL,
@@ -1156,7 +1156,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_3b1b_transformers",
             title = "أسرار بنية المحوّلات (Transformers) خلف الذكاء الحديث",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · دراسة بصرية",
             languageBadge = "تعمّق بصري",
             category = VideoCategory.DEEP,
@@ -1181,7 +1181,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_karpathy_llm",
             title = "نظرةٌ شاملةٌ حول النماذج اللغوية ومستقبل الوكلاء",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 3 مشاهد",
             languageBadge = "دراسة معمّقة",
             category = VideoCategory.DEEP,
@@ -1213,7 +1213,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_3b1b_attention",
             title = "شرح بصري لآلية الانتباه (Attention) داخل النماذج",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 3 مشاهد",
             languageBadge = "تعمّق بصري",
             category = VideoCategory.DEEP,
@@ -1245,7 +1245,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_prompt_craft",
             title = "فن صياغة الأوامر (Prompt Engineering) خطوةً بخطوة",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 3 مشاهد",
             languageBadge = "فصحى ميسّرة",
             category = VideoCategory.ARABIC,
@@ -1277,7 +1277,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_ai_agents_story",
             title = "الوكلاء الأذكياء (AI Agents): من الحوار إلى التنفيذ",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 3 مشاهد",
             languageBadge = "فصحى ميسّرة",
             category = VideoCategory.ARABIC,
@@ -1309,7 +1309,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_rag_explained",
             title = "كيف تمنع اختلاق المعلومات عبر تقنية RAG؟",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 3 مشاهد",
             languageBadge = "فصحى ميسّرة",
             category = VideoCategory.VISUAL,
@@ -1341,7 +1341,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_diffusion_images",
             title = "كيف يرسم الذكاء الاصطناعي الصور من الكلمات؟",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 3 مشاهد",
             languageBadge = "فصحى ميسّرة",
             category = VideoCategory.VISUAL,
@@ -1373,7 +1373,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_ai_privacy_safety",
             title = "دليل الأمان والخصوصية عند استخدام الذكاء الاصطناعي",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 3 مشاهد",
             languageBadge = "فصحى ميسّرة",
             category = VideoCategory.DEEP,
@@ -1405,7 +1405,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_what_to_build",
             title = "ماذا تستطيع أن تصنع بالذكاء الاصطناعي؟ 5 مشاريع واقعية",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 3 مشاهد",
             languageBadge = "بناء ومشاريع",
             category = VideoCategory.BUILD_AND_EARN,
@@ -1437,7 +1437,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_ai_freelance_income",
             title = "كيف تقدّم خدمات الذكاء الاصطناعي وتصنع منها دخلاً؟",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 3 مشاهد",
             languageBadge = "عمل ودخل",
             category = VideoCategory.BUILD_AND_EARN,
@@ -1469,7 +1469,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_build_ai_apps",
             title = "بناء تطبيقات الذكاء الاصطناعي وبيعها في المتاجر",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 3 مشاهد",
             languageBadge = "تطبيقات ومنتجات",
             category = VideoCategory.BUILD_AND_EARN,
@@ -1501,7 +1501,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_digital_products_ai",
             title = "صناعة المنتجات الرقمية والمحتوى المتخصص بالذكاء الاصطناعي",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 3 مشاهد",
             languageBadge = "منتجات رقمية",
             category = VideoCategory.BUILD_AND_EARN,
@@ -1533,7 +1533,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_ai_client_roadmap",
             title = "خطة عملية من 4 خطوات لتحقيق أول دخل من الذكاء الاصطناعي",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 4 مشاهد",
             languageBadge = "خطة عمل",
             category = VideoCategory.BUILD_AND_EARN,
@@ -1572,7 +1572,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_build_websites_ai",
             title = "كيف تصنع موقعاً إلكترونياً احترافياً بالذكاء الاصطناعي وتبيعه",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 4 مشاهد",
             languageBadge = "بناء المواقع",
             category = VideoCategory.BUILD_AND_EARN,
@@ -1611,7 +1611,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_build_mobile_apps_ai",
             title = "كيف تصنع تطبيقات الهاتف والويب بالذكاء الاصطناعي خطوةً بخطوة",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 4 مشاهد",
             languageBadge = "بناء التطبيقات",
             category = VideoCategory.BUILD_AND_EARN,
@@ -1650,7 +1650,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_essential_ai_tools",
             title = "دليل الأدوات (Tools) الأساسية لبناء المواقع والتطبيقات",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 4 مشاهد",
             languageBadge = "الأدوات والمنصات",
             category = VideoCategory.BUILD_AND_EARN,
@@ -1689,7 +1689,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_no_code_automation_tools",
             title = "بناء أدوات الأتمتة بالذكاء الاصطناعي وبيعها للشركات",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 4 مشاهد",
             languageBadge = "أتمتة وأدوات",
             category = VideoCategory.BUILD_AND_EARN,
@@ -1728,7 +1728,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_monetize_websites_apps",
             title = "أربع طرق عملية للربح من المواقع والتطبيقات والأدوات الذكية",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 4 مشاهد",
             languageBadge = "نماذج الربح",
             category = VideoCategory.BUILD_AND_EARN,
@@ -1767,7 +1767,7 @@ object CourseRepository {
         AiVideoLesson(
             id = "vid_launch_first_project",
             title = "خطة أسبوعين: من أول فكرة إلى موقع أو تطبيق يدرّ دخلاً",
-            creator = "دروس بصيرة التفاعلية",
+            creator = "دروس احتراف الذكاء الاصطناعي",
             durationLabel = "درس تفاعلي · 4 مشاهد",
             languageBadge = "خارطة الإطلاق",
             category = VideoCategory.BUILD_AND_EARN,
