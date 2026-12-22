@@ -48,6 +48,21 @@ jobs:
           fi
           chmod +x gradlew
 
+      - name: Verify Firebase config matches applicationId
+        run: |
+          if [ ! -f app/google-services.json ]; then
+            echo "::error::Missing app/google-services.json! Push the updated file from AI Studio before building."
+            exit 1
+          fi
+          if ! grep -q '"package_name": "com.academyai.app"' app/google-services.json; then
+            echo "::error::app/google-services.json does not contain com.academyai.app! Push the updated file from AI Studio before building."
+            exit 1
+          fi
+          if ! grep -q 'recaptcha_site_key' app/src/main/res/values/firebase_applet_config.xml; then
+            echo "::error::Missing recaptcha_site_key in app/src/main/res/values/firebase_applet_config.xml!"
+            exit 1
+          fi
+
       - name: Build Android App Bundle (AAB)
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
