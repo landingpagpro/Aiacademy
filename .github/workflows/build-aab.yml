@@ -49,13 +49,27 @@ jobs:
           chmod +x gradlew
 
       - name: Verify Firebase config matches applicationId
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
+          if [ ! -f app/google-services.json ] && [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            CLEAN_VAL=$(printf '%s' "$GOOGLE_SERVICES_JSON" | tr -d '\r')
+            if printf '%s' "$CLEAN_VAL" | grep -q '^[[:space:]]*{'; then
+              printf '%s\n' "$CLEAN_VAL" > app/google-services.json
+            else
+              printf '%s' "$CLEAN_VAL" | base64 -d > app/google-services.json
+            fi
+          fi
           if [ ! -f app/google-services.json ]; then
-            echo "::error::Missing app/google-services.json! Push the updated file from AI Studio before building."
+            echo "::error::Missing app/google-services.json! AI Studio does not sync this file to GitHub automatically. Upload app/google-services.json into app/ on GitHub, or add secret GOOGLE_SERVICES_JSON in Settings -> Secrets and variables -> Actions."
             exit 1
           fi
-          if ! grep -q '"package_name": "com.academyai.app"' app/google-services.json; then
-            echo "::error::app/google-services.json does not contain com.academyai.app! Push the updated file from AI Studio before building."
+          python3 -c 'import json; json.load(open("app/google-services.json"))' || {
+            echo "::error::app/google-services.json is not valid JSON."
+            exit 1
+          }
+          if ! grep -Eq '"package_name"[[:space:]]*:[[:space:]]*"com\.academyai\.app"' app/google-services.json; then
+            echo "::error::app/google-services.json does not contain com.academyai.app! Update it from AI Studio before building."
             exit 1
           fi
           if ! grep -q 'recaptcha_site_key' app/src/main/res/values/firebase_applet_config.xml; then

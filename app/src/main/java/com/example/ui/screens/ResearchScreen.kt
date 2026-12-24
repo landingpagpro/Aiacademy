@@ -235,7 +235,7 @@ private fun ResearchHeroCard(modifier: Modifier = Modifier) {
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
-                        text = "مواكبة الأبحاث بدون تعقيد",
+                        text = "قراءة علمية معاصرة",
                         style = MaterialTheme.typography.labelMedium,
                         color = Color(0xFF5EEAD4)
                     )
